@@ -1,0 +1,30 @@
+{
+ "peneliti": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ },
+ "perancang": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ },
+ "pembuat1": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ },
+ "pembuat2": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ },
+ "pembuat3": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ },
+ "pemeriksa": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ },
+ "export": {
+  "state": "idle",
+  "text": "Menunggu tugas"
+ }
+}
