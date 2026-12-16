@@ -26,5 +26,6 @@
  "export": {
   "state": "idle",
   "text": "Menunggu tugas"
- }
+ },
+ "_sinkron": "tes"
 }
