@@ -905,19 +905,17 @@ function setRole(r){
   if(/lihat/i.test(location.hash+location.search)) r='view';
   role=r; $('#app').classList.toggle('view',r!=='bos');
   const rb=$('#roleBadge'); rb.textContent=r==='bos'?'MODE BOS · KENDALI PENUH':'LIHAT SAJA'; rb.className='badge role '+r;
-  if(r!=='bos'&&db&&mode==='demo') setMode('live');
+  
   refreshForm();
 }
 /* ---- versi website: hanya lihat. Status nyata dibaca dari status.json di folder yang sama (opsional). ---- */
 (function(){
   setRole('view'); note('Versi lihat saja. Tidak ada kendali BOS di sini.');
-  let auto=true;
   async function poll(){
     try{
       const r=await fetch('status.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) return;
       const j=await r.json(); if(!j||typeof j!=='object') return;
       for(const id in j){ if(A[id]&&j[id]&&typeof j[id]==='object'){ statusCache[id]=j[id]; if(mode==='live') applyStatus(id); } }
-      if(auto&&mode==='demo'){ auto=false; setMode('live'); }
     }catch(e){}
   }
   poll(); setInterval(poll,10000);
@@ -1025,6 +1023,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 resetSim(); resize(); if(renderer) placeCam(); refreshForm(); note(baseNote()); renderQueue();
+if(!/demo/i.test(location.hash+location.search)) setMode('live');
 window.__ready=true;
 window.__stepTo=t=>{ while(idx<S.length&&S[idx][0]<=t){ simT=S[idx][0]; S[idx][1](); idx++; } simT=t; };
 window.agencyOffice={ setAgent, setStage, send, log, agents:A, setMode };
